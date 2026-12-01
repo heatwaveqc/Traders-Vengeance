@@ -1,5 +1,7 @@
 # Trader's Vengeance (experimental)
 
+**Standalone source:** imported in [PR #3](https://github.com/heatwaveqc/Traders-Vengeance/pull/3); pack instructions below describe historical donor integration. Run `gradle --no-daemon check jar` with Java 21 / Gradle 9.2.1. No installed cutover or release implied.
+
 Isolated NeoForge 1.21.1 / Java 21 source module, selectively reconciled from draft #219 onto the current `test/full-integration` baseline through PR #283.
 **Source prototype: Java compile, JAR assembly, and unit tests passed** in
 [quick CI run 43885237106](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/actions/runs/43885237106).
