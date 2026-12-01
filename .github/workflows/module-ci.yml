@@ -1,0 +1,43 @@
+name: Module CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  module:
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/standalone-module-ci.yml@a7d47e9fabad6511c7e1958d24a6c1c1f7a18d22
+    with:
+      gradle_version: '9.2.1'
+      mod_id: traders_vengeance
+  natural-spawn-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Preserve natural spawn-only rules, summon exemption and goal deduplication
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('.')
+          cfg=json.loads((root/'src/main/resources/traders_vengeance.mixins.json').read_text())
+          assert 'WanderingTraderSpawnerMixin' in cfg['mixins']
+          src=root/'src/main/java/io/github/heatwaveqc/traders/vengeance'
+          spawn=(src/'mixin/WanderingTraderSpawnerMixin.java').read_text()
+          assert '@Redirect' in spawn and 'method = "spawn"' in spawn
+          assert 'TraderSpawnRules.allowed' in spawn
+          join=(src/'runtime/VendettaEvents.java').read_text()
+          assert 'event.setCanceled(true)' not in join, 'Global EntityJoin trader ban is forbidden'
+          assert 'getAvailableGoals()' in join
+          ground=json.loads((root/'src/main/resources/data/traders_vengeance/tags/block/valid_trader_ground.json').read_text())
+          assert len(ground['values'])==len(set(ground['values']))
+          assert ground['replace'] is False
+          print('PASS: natural spawn-only rules, summon exemption, goal dedup, ground tag')
+          PY
