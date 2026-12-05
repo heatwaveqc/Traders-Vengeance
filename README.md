@@ -78,7 +78,7 @@ Isolated NeoForge 1.21.1 / Java 21 source module, selectively reconciled from dr
    Caliber Arms' player-input, special ballistics, headshots, and distant sound
    simulation are deliberately not ported.
 5. Priest target observation is source-implemented but still requires an in-world
-   check with the pinned Iron's 3.16.3 jar. Confirm hostile target acquisition is
+   check with the pinned Iron's 3.16.4 jar. Confirm hostile target acquisition is
    observed, and that other players are not wrongly flagged.
 6. Goal installation now uses the native entity GoalSelector to prevent duplicate
    goal registration after a rejoin on the same object; verify repeated join/unload
