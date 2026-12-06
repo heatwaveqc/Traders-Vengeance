@@ -58,7 +58,7 @@
     "verified_at": "2026-12-05T19:03:35Z"
   },
   "caller": "native-clean.yml",
-  "candidate_workflow_blob": "cb646ce759152d2a46cdc29486f8f4779e781b79",
+  "candidate_workflow_blob": "fbcc626dacf5ba335573b4681699b370568552f7",
   "integrator_ids": [
     22598785
   ],
@@ -81,11 +81,12 @@
           "Checkout exact candidate",
           "Verify checkout and toolchain selection",
           "Compile, run module checks, build local JAR",
+          "Retain separate bounded-CI diagnostic evidence",
           "Verify tests, JAR metadata and record artifact provenance",
           "Retain verification evidence"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "cb646ce759152d2a46cdc29486f8f4779e781b79",
+        "workflow_blob": "fbcc626dacf5ba335573b4681699b370568552f7",
         "workflow_id": 437550155
       },
       {
@@ -97,7 +98,7 @@
           "Preserve natural spawn-only rules, summon exemption and goal deduplication"
         ],
         "workflow": "module-ci.yml",
-        "workflow_blob": "cb646ce759152d2a46cdc29486f8f4779e781b79",
+        "workflow_blob": "fbcc626dacf5ba335573b4681699b370568552f7",
         "workflow_id": 437550155
       }
     ],
